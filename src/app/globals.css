@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #1E3A8A; /* Deep Sapphire Blue */
+  --color-primary-dark: #1e40af;
+  --color-accent: #10b981; /* Mint Green accent for CTA */
+  --color-accent-light: #d1fae5;
+  --color-background: #F8FAFC; /* Clean Medical White background */
+  --color-foreground: #0f172a;
+  
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #F8FAFC;
+  --foreground: #0f172a;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* Micro-animations and custom utilities */
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white font-medium rounded-lg px-6 py-3 transition-all duration-300 hover:bg-primary-dark hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+  
+  .btn-accent {
+    @apply bg-accent text-white font-medium rounded-lg px-6 py-3 transition-all duration-300 hover:bg-emerald-600 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
 }
